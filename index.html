@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cotação de Moedas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+ 
+    h1 {
+      margin-bottom: 30px;
+    }
+ 
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+ 
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 12px;
+      width: 200px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+ 
+    .card:hover {
+      transform: scale(1.05);
+    }
+ 
+    .valor {
+      font-size: 24px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+ 
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #00c6ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+ 
+    button:hover {
+      background: #0072ff;
+    }
+  </style>
+</head>
+<body>
+ 
+  <h1>💰 Cotação de Moedas</h1>
+ 
+  <div class="container">
+    <div class="card">
+      <h2>Dólar (USD)</h2>
+      <div id="usd" class="valor">--</div>
+    </div>
+ 
+    <div class="card">
+      <h2>Euro (EUR)</h2>
+      <div id="eur" class="valor">--</div>
+    </div>
+ 
+    <div class="card">
+      <h2>Bitcoin (BTC)</h2>
+      <div id="btc" class="valor">--</div>
+    </div>
+  </div>
+ 
+  <button onclick="buscarCotacao()">Atualizar</button>
+ 
+  <script>
+    async function buscarCotacao() {
+      try {
+        const resposta = await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-BRL");
+        const dados = await resposta.json();
+ 
+        const usd = parseFloat(dados.USDBRL.bid).toFixed(2);
+        const eur = parseFloat(dados.EURBRL.bid).toFixed(2);
+        const btc = parseFloat(dados.BTCBRL.bid).toFixed(2);
+ 
+        document.getElementById("usd").innerText = "R$ " + usd;
+        document.getElementById("eur").innerText = "R$ " + eur;
+        document.getElementById("btc").innerText = "R$ " + btc;
+ 
+      } catch (erro) {
+        alert("Erro ao buscar dados da API");
+        console.error(erro);
+      }
+    }
+ 
+   
+    buscarCotacao();
+  </script>
+ 
+</body>
+</html>
